@@ -48,8 +48,8 @@ export default function App() {
         const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
         const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-        if (!supabaseUrl || !supabaseKey) {
-          throw new Error('Configuração do Supabase ausente. Clique no menu "Settings" -> "Secrets" e adicione VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY do seu projeto Supabase.');
+        if (!supabaseUrl || !supabaseKey || supabaseUrl.includes('placeholder')) {
+          throw new Error('Configuração do Supabase ausente ou incorreta. No Easypanel, você deve adicionar VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY na aba "Build Arguments" do seu serviço.');
         }
 
         const [tData, bData, gData] = await Promise.all([
